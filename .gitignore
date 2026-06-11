@@ -1,0 +1,19 @@
+# Node modules
+frontend/node_modules/
+
+# Python cache
+backend/__pycache__/
+backend/*.py[cod]
+
+# Build outputs
+frontend/build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
