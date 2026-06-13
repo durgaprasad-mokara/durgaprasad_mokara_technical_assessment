@@ -54,7 +54,9 @@ export function SubmitButton() {
           <br />
           Edges: {result.num_edges}
           <br />
-          DAG: {result.is_dag ? 'Yes ✓' : 'No (cycle detected)'}
+          DAG: <span className={result.is_dag ? 'dag-status dag-yes' : 'dag-status dag-no'}>
+            {result.is_dag ? 'Yes ✓' : 'No ✗'}
+          </span>
         </div>
       )}
 

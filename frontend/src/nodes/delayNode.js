@@ -1,8 +1,8 @@
 import { createNode } from './createNode';
 
 export const delayNodeConfig = {
-  type: 'delay',
-  title: 'Delay',
+  type: 'model-router',
+  title: 'Model Router',
   description: 'Pause pipeline execution',
   category: 'demo',
   defaultData: { duration: '1000' },

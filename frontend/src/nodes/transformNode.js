@@ -1,8 +1,8 @@
 import { createNode } from './createNode';
 
 export const transformNodeConfig = {
-  type: 'transform',
-  title: 'Transform',
+  type: 'portfolio-monitor',
+  title: 'Portfolio Monitor',
   description: 'Map or reshape data',
   category: 'demo',
   defaultData: { expression: 'item => item' },

@@ -1,8 +1,8 @@
 import { createNode } from './createNode';
 
 export const mathNodeConfig = {
-  type: 'math',
-  title: 'Math',
+  type: 'meeting-recorder',
+  title: 'Meeting Recorder',
   description: 'Compute numeric expressions',
   category: 'demo',
   defaultData: { operation: 'add', valueA: '0', valueB: '0' },

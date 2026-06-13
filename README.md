@@ -1,6 +1,6 @@
 # VectorShift Technical Assessment
 
-A visual pipeline editor built with React, React Flow, and FastAPI. The frontend provides reusable node abstractions, dynamic text nodes with variable detection, and a toolbar-driven node palette. The backend validates pipeline structure and detects DAG cycles.
+A polished visual pipeline editor built with React, React Flow, Zustand, and FastAPI. This project demonstrates modern frontend state management, reusable node patterns, live DAG validation, and persistent pipeline storage.
 
 ## Tech Stack
 
@@ -17,34 +17,40 @@ A visual pipeline editor built with React, React Flow, and FastAPI. The frontend
 ## Project structure
 
 ```
-frontend/      React app — node editor, toolbar, submit flow
-backend/       FastAPI API — pipeline parse, validation, DAG detection
-brief.md       Project brief
+frontend/      React app — node editor, toolbar, persistence, export/import
+backend/       FastAPI API — pipeline parsing, validation, DAG detection
+brief.md       Project brief and goals
 plan.md        Implementation plan and feature breakdown
 README.md      Project overview and setup instructions
 ```
 
 ## Key features
 
-- **Reusable node abstraction**
-  - `BaseNode` + `createNode(config)` powers node rendering and shared inputs/outputs
-- **Dynamic text node**
-  - Automatic textarea resizing
-  - `{{variableName}}` detection
-  - Dynamic input handles for template variables
-- **Custom node library**
-  - Input, Output, LLM, Text
-  - Filter, Merge, Transform, HTTP Request, Conditional
-  - Math, API Request, Delay, Database
-- **Backend pipeline validation**
-  - `POST /pipelines/parse` accepts nodes and edges
-  - Returns `num_nodes`, `num_edges`, `is_dag`
-  - Uses NetworkX to determine if the graph is acyclic
-- **Frontend/backend integration**
-  - Submit button sends live graph state to the API
-  - Response is rendered in the UI
+- **Visual pipeline editor**
+  - Drag-and-drop nodes with custom input/output handles
+  - Smooth edge rendering and flow layout
+- **Reusable node system**
+  - `BaseNode` + `createNode(config)` enables consistent node rendering
+  - Custom node types share styling, actions, and data behavior
+- **Dynamic text node support**
+  - Auto-resizing textareas
+  - Template variable detection using `{{variableName}}`
+  - Dynamic input handles for detected variables
+- **Graph validation**
+  - Backend validates pipeline structure and detects cycles
+  - `POST /pipelines/parse` returns node count, edge count, and DAG status
+- **Flow persistence**
+  - Automatic save to `localStorage`
+  - Manual save, restore, and clear controls
+  - JSON export/import for sharing pipeline definitions
+- **Improved usability**
+  - Delete selected nodes with `Delete` / `Backspace`
+  - Double-click a node to remove it and its connected edges
+  - Styled DAG status for quick visual feedback
 
 ## Available nodes
+
+### Core
 
 - Input
 - Output
@@ -60,7 +66,19 @@ README.md      Project overview and setup instructions
 - Delay
 - Database
 
-## Run locally
+### Demo
+
+- VDR Analysis
+- IC Memo
+- Portfolio Monitor
+- Deal Scorer
+- Doc Extractor
+- Meeting Recorder
+- LP Report
+- Model Router
+- Compliance Check
+
+## Getting started
 
 ### Backend
 
@@ -86,17 +104,18 @@ Open: http://localhost:3000
 
 ## Using the app
 
-1. Add nodes from the toolbar.
-2. Drag connections between output and input handles.
-3. Enter text and fields in each node.
-4. Click **Submit Pipeline**.
-5. The backend response displays node count, edge count, and DAG status.
+1. Add nodes from the sidebar toolbar.
+2. Connect node handles to build the pipeline graph.
+3. Edit node content and configuration in the canvas.
+4. Click **Submit Pipeline** to validate structure.
+5. Review the result card for node count, edge count, and DAG status.
+6. Use Save / Restore / Clear / Export / Import controls for persistence.
 
 ## API Endpoint
 
-`POST /pipelines/parse`
+### `POST /pipelines/parse`
 
-Request body:
+Request body example:
 
 ```json
 {
@@ -105,7 +124,7 @@ Request body:
 }
 ```
 
-Response:
+Response example:
 
 ```json
 {
@@ -117,11 +136,11 @@ Response:
 
 ## Development notes
 
-- Frontend node metadata lives in `frontend/src/nodes/nodeRegistry.js`
-- New nodes can be added by creating a config file in `frontend/src/nodes/` and exporting a component via `createNode`
-- Shared node UI is implemented in `frontend/src/nodes/BaseNode.js`
-- Application state is managed by Zustand in `frontend/src/store.js`
-- Backend DAG validation is implemented in `backend/main.py`
+- Frontend nodes are defined in `frontend/src/nodes/nodeRegistry.js`
+- Shared node UI behavior lives in `frontend/src/nodes/BaseNode.js`
+- Global app state and persistence logic are handled in `frontend/src/store.js`
+- The parser endpoint and DAG validation logic are implemented in `backend/main.py`
+- Local flow persistence is stored under `vectorshift_flow` in browser `localStorage`
 
 ## Testing
 
@@ -134,10 +153,14 @@ npm test -- --watchAll=false --runInBand
 
 ### Backend
 
-Use the API directly or with `curl` / Postman against `http://127.0.0.1:8000/pipelines/parse`
+Test with `curl`, Postman, or any REST client against:
+
+```bash
+http://127.0.0.1:8000/pipelines/parse
+```
 
 ## Notes
 
-- Ensure the backend is running before submitting pipelines from the frontend
-- The frontend expects the backend at `http://localhost:8000`
-- The app is designed for local development and assessment validation
+- Keep the backend running while using the frontend.
+- The frontend expects the API at `http://localhost:8000`.
+- This repository is optimized for local development and evaluation.

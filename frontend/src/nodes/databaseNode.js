@@ -1,8 +1,8 @@
 import { createNode } from './createNode';
 
 export const databaseNodeConfig = {
-  type: 'database',
-  title: 'Database',
+  type: 'compliance-check',
+  title: 'Compliance Check',
   description: 'Query or store data',
   category: 'demo',
   defaultData: { action: 'query', table: 'items' },

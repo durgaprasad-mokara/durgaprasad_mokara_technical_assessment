@@ -1,8 +1,8 @@
 import { createNode } from './createNode';
 
 export const mergeNodeConfig = {
-  type: 'merge',
-  title: 'Merge',
+  type: 'ic-memo',
+  title: 'IC Memo',
   description: 'Combine multiple inputs',
   category: 'demo',
   defaultData: { strategy: 'concat' },

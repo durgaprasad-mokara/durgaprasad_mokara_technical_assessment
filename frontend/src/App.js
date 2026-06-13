@@ -6,9 +6,10 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <div>
-          <h1>Pipeline Editor</h1>
-          <p>Build, connect, and validate your workflow</p>
+          <h1>VectorShift</h1>
+          <p>Build, connect, and validate your AI workflow</p>
         </div>
+        <div className="app-avatar">VS</div>
       </header>
       <main className="app-main">
         <PipelineToolbar />

@@ -1,8 +1,8 @@
 import { createNode } from './createNode';
 
 export const httpNodeConfig = {
-  type: 'http',
-  title: 'HTTP Request',
+  type: 'deal-scorer',
+  title: 'Deal Scorer',
   description: 'Call an external API',
   category: 'demo',
   defaultData: { method: 'GET', url: 'https://api.example.com' },

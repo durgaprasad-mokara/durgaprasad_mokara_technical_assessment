@@ -1,8 +1,8 @@
 import { createNode } from './createNode';
 
 export const conditionalNodeConfig = {
-  type: 'conditional',
-  title: 'Conditional',
+  type: 'doc-extractor',
+  title: 'Doc Extractor',
   description: 'Branch on a boolean rule',
   category: 'demo',
   defaultData: { rule: 'value === true' },

@@ -1,8 +1,8 @@
 import { createNode } from './createNode';
 
 export const apiRequestNodeConfig = {
-  type: 'api',
-  title: 'API Request',
+  type: 'lp-report',
+  title: 'LP Report',
   description: 'Call an external API',
   category: 'demo',
   defaultData: { method: 'GET', url: 'https://api.example.com' },

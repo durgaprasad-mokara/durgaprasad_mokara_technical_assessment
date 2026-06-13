@@ -1,8 +1,8 @@
 import { createNode } from './createNode';
 
 export const filterNodeConfig = {
-  type: 'filter',
-  title: 'Filter',
+  type: 'vdr-analysis',
+  title: 'VDR Analysis',
   description: 'Keep rows matching a condition',
   category: 'demo',
   defaultData: { condition: 'value > 0' },

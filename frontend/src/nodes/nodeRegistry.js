@@ -50,6 +50,15 @@ export const nodeTypes = {
   api: APIRequestNode,
   delay: DelayNode,
   database: DatabaseNode,
+  'vdr-analysis': FilterNode,
+  'ic-memo': MergeNode,
+  'portfolio-monitor': TransformNode,
+  'deal-scorer': HttpNode,
+  'doc-extractor': ConditionalNode,
+  'meeting-recorder': MathNode,
+  'lp-report': APIRequestNode,
+  'model-router': DelayNode,
+  'compliance-check': DatabaseNode,
 };
 
 export function getDefaultNodeData(type) {
