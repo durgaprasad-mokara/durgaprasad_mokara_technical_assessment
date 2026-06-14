@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, List, Dict
 
 import networkx as nx
 from fastapi import FastAPI, HTTPException
@@ -20,11 +20,11 @@ MAX_EDGES = 2000
 
 
 class Pipeline(BaseModel):
-    nodes: list[dict[str, Any]] = Field(default_factory=list)
-    edges: list[dict[str, Any]] = Field(default_factory=list)
+    nodes: List[Dict[str, Any]] = Field(default_factory=list)
+    edges: List[Dict[str, Any]] = Field(default_factory=list)
 
 
-def is_dag(nodes: list[dict[str, Any]], edges: list[dict[str, Any]]) -> bool:
+def is_dag(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]]) -> bool:
     graph = nx.DiGraph()
     for node in nodes:
         node_id = node.get("id")
@@ -60,3 +60,4 @@ def parse_pipeline(pipeline: Pipeline):
         "num_edges": len(pipeline.edges),
         "is_dag": is_dag(pipeline.nodes, pipeline.edges),
     }
+ 
