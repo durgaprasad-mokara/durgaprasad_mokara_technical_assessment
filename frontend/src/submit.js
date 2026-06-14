@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useStore } from './store';
 
-const API_URL = 'http://localhost:8000/pipelines/parse';
+// Try 127.0.0.1 first, as Uvicorn explicitly binds to this IPv4 address by default
+const API_URLS = ['http://127.0.0.1:8000/pipelines/parse', 'http://localhost:8000/pipelines/parse'];
 
 export function SubmitButton() {
   const nodes = useStore((state) => state.nodes);
@@ -16,21 +17,41 @@ export function SubmitButton() {
     setError(null);
 
     try {
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nodes, edges }),
-      });
+      let response;
+      let fetchError;
+
+      for (const url of API_URLS) {
+        try {
+          response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nodes, edges }),
+          });
+          // Stop trying URLs if we successfully hit the server
+          if (response) break;
+        } catch (err) {
+          fetchError = err;
+        }
+      }
+
+      if (!response) {
+        throw new Error('Could not connect. Please ensure your FastAPI backend is running on port 8000.');
+      }
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.detail || 'Failed to parse pipeline');
+        // Handle FastAPI validation errors smoothly without crashing
+        const errorMessage = typeof data.detail === 'string' 
+          ? data.detail 
+          : JSON.stringify(data.detail) || 'Failed to parse pipeline';
+        throw new Error(errorMessage);
       }
 
       setResult(data);
     } catch (err) {
-      setError(err.message || 'Could not reach backend. Is it running on port 8000?');
+      const isNetworkError = err.message === 'Failed to fetch';
+      setError(isNetworkError ? 'Could not connect. Please ensure your FastAPI backend is running on port 8000.' : err.message);
     } finally {
       setLoading(false);
     }
